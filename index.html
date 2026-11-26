@@ -1,0 +1,75 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PesaPlan | Simple Budget Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>PesaPlan</h1>
+        <p>Track your daily spending and stay on budget</p>
+    </header>
+
+    <main class="container">
+        <!-- Balance Summary Cards -->
+        <section class="summary-grid">
+            <div class="summary-card budget">
+                <span>Total Budget</span>
+                <h2 id="budgetDisplay">KES 0</h2>
+            </div>
+            <div class="summary-card spent">
+                <span>Total Spent</span>
+                <h2 id="spentDisplay">KES 0</h2>
+            </div>
+            <div class="summary-card balance">
+                <span>Remaining</span>
+                <h2 id="balanceDisplay">KES 0</h2>
+            </div>
+        </section>
+
+        <!-- Input Forms Grid -->
+        <section class="forms-grid">
+            <!-- Set Budget Form -->
+            <div class="card">
+                <h3>1. Set Your Budget</h3>
+                <form id="budgetForm">
+                    <label for="budgetInput">Amount (KES)</label>
+                    <input type="number" id="budgetInput" placeholder="e.g., 5000" min="1" required>
+                    <button type="submit" class="btn primary-btn">Set Budget</button>
+                </form>
+            </div>
+
+            <!-- Add Expense Form -->
+            <div class="card">
+                <h3>2. Add an Expense</h3>
+                <form id="expenseForm">
+                    <label for="expenseName">What did you buy?</label>
+                    <input type="text" id="expenseName" placeholder="e.g., Lunch, Matatu, Bundles" required>
+
+                    <label for="expenseAmount">Cost (KES)</label>
+                    <input type="number" id="expenseAmount" placeholder="e.g., 250" min="1" required>
+
+                    <button type="submit" class="btn danger-btn">+ Add Expense</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Expense History List -->
+        <section class="card history-section">
+            <div class="history-header">
+                <h3>Expense History</h3>
+                <button class="reset-btn" onclick="resetAll()">Reset All</button>
+            </div>
+            <ul id="expenseList" class="expense-list">
+                <li class="empty-msg">No expenses recorded yet.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
